@@ -5,6 +5,7 @@
   --surface-2: #181818;
   --text: #f5f5f5;
   --muted: #999999;
+  --prose: #dedede;
   --border: #292929;
   --accent: #ffffff;
   --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
@@ -20,6 +21,7 @@ body.light {
   --surface-2: #eeeeee;
   --text: #151515;
   --muted: #686868;
+  --prose: #303030;
   --border: #dddddd;
   --accent: #111111;
   --shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
@@ -4091,320 +4093,125 @@ html.theme-switching .cursor {
   animation-play-state: paused !important;
 }
 
-/* ---------- LITTLE CHAT BOT ---------- */
+/* ---------- Portfolio guide ---------- */
 .chatbot {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 120;
+  font-family: "DM Sans", system-ui, sans-serif;
 }
 
-.chatbot-toggle {
-  position: relative;
-  display: grid;
-  width: 62px;
-  height: 62px;
-  place-items: center;
-  padding: 0;
+.chatbot button {
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
   cursor: pointer;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-  animation: bot-float 3.8s ease-in-out infinite;
 }
 
-.chatbot-toggle:hover {
-  animation-play-state: paused;
-  transform: translateY(-6px) scale(1.08) rotate(-2deg);
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.38);
-}
-
-@keyframes bot-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(2deg);
-  }
-}
-
-.bot-mark {
-  position: relative;
-  display: block;
-  width: 26px;
-  height: 22px;
-  border: 2px solid var(--text);
-  border-radius: 7px;
-  background: var(--surface-2);
-}
-
-.bot-mark::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  width: 2px;
-  height: 5px;
+.chatbot .chatbot-toggle,
+.chatbot-form button {
   background: var(--text);
-  transform: translateX(-50%);
+  color: var(--bg);
+  font-weight: 700;
 }
 
-.bot-mark::after {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border: 1px solid var(--text);
-  border-radius: 50%;
-  background: var(--surface-2);
-  transform: translateX(-50%);
-}
-
-.bot-mark i {
-  position: absolute;
-  top: 7px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text);
-}
-
-.bot-mark i:first-child {
-  left: 5px;
-}
-
-.bot-mark i:last-child {
-  right: 5px;
-}
-
-.bot-mark-large {
-  transform: scale(1.05);
+.chatbot .chatbot-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 20px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
 }
 
 .chatbot-panel {
   position: absolute;
   right: 0;
-  bottom: 88px;
+  bottom: calc(100% + 10px);
   width: min(360px, calc(100vw - 32px));
-  min-height: 0;
-  overflow: hidden;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--chat-surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(12px) scale(0.94);
-  transform-origin: bottom right;
-  transition:
-    opacity 0.25s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.chatbot.is-open .chatbot-panel {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
+.chatbot-header, .chatbot-form, .chatbot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .chatbot-header {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
 }
 
-.chatbot-profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.chatbot-avatar {
-  position: relative;
-  display: block;
-  width: 48px;
-  height: 48px;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.chatbot-avatar img {
-  display: none;
-}
-
-.chatbot-online {
-  position: absolute;
-  right: -2px;
-  bottom: 0;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--chat-surface);
-  border-radius: 50%;
-  background: #35cf74;
-}
-
-.chatbot-header strong,
-.chatbot-header span {
-  display: block;
-}
-
-.chatbot-header strong {
-  font-size: 16px;
-}
-
-.chatbot-header span {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.chatbot-close {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  padding: 0;
-  color: var(--muted);
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
+.chatbot-header h2 {
   font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
 }
 
-.chatbot-close:hover {
-  color: var(--text);
-  background: var(--surface-2);
+.chatbot .chatbot-close {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
 }
 
-.chatbot-messages {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  min-height: 240px;
-  max-height: 240px;
-  padding: 16px;
-  overflow-y: auto;
-}
-
-.chatbot-message {
-  width: fit-content;
-  max-width: 88%;
-  margin: 0;
-  padding: 11px 13px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  animation: chatbot-message-in 0.3s ease both;
-}
-
-@keyframes chatbot-message-in {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.chatbot-message.bot {
-  color: var(--text);
-  background: var(--chat-bubble);
-}
-
-.chatbot-message.user {
-  justify-self: end;
-  color: var(--chat-user-text);
-  background: var(--chat-user-bg);
-  border-radius: 16px 16px 4px 16px;
+.chatbot-panel > p {
+  color: var(--prose);
+  margin: 4px 0 12px;
 }
 
 .chatbot-actions {
-  display: flex;
-  gap: 7px;
-  padding: 0 16px 10px;
+  flex-wrap: wrap;
 }
 
-.chatbot-actions button {
-  padding: 6px 12px;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+.chatbot-actions button:hover,
+.chatbot-actions button[aria-pressed="true"] {
+  border-color: var(--text);
 }
 
-.chatbot-actions button:hover {
-  color: var(--text);
-  border-color: var(--muted);
-  transform: translateY(-2px);
+#guideAnswer:not(:empty) {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--chat-bubble);
+  border-radius: 10px;
+}
+
+#guideAnswer a {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .chatbot-form {
-  display: flex;
-  gap: 7px;
-  padding: 10px 14px 14px;
-  border-top: 1px solid var(--border);
+  margin-top: 16px;
 }
 
 .chatbot-form input {
   min-width: 0;
   flex: 1;
-  padding: 11px 12px;
-  color: var(--text);
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  outline: 0;
-  background: var(--surface-2);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-size: 13px;
 }
 
-.chatbot-form input:focus {
-  border-color: var(--muted);
-}
-
-.chatbot-form button {
-  width: 44px;
-  flex: 0 0 44px;
-  font-size: 16px;
-  border: 0;
-  border-radius: 12px;
-  color: var(--bg);
-  background: var(--text);
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chatbot-toggle,
-  .chatbot-message {
-    animation: none;
-  }
-}
 /* ---------- GALLERY (also defined in gallery.css) ---------- */
 
 #gallery .section-heading {
@@ -4701,4 +4508,33 @@ html {
 }
 #gallery {
   scroll-margin-top: 90px;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 99999;
+  transform: translateY(calc(-100% - 16px));
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Reading text across portfolio sections */
+.main :is(.intro, .about-copy p, .section-description, .gr-desc, .mq-card p,
+          .note, .ghx-foot p, .pe-desc, .pe-learn div, .contact-panel > p:not(.eyebrow)) {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--prose);
+}
+
+.main :is(.intro, .about-copy p, .gr-desc, .pe-desc) {
+  max-width: 65ch;
 }

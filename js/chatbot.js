@@ -1,166 +1,102 @@
-(() => {
-  const chatbot = document.getElementById("chatbot");
-  const toggle = document.getElementById("chatbotToggle");
-  const panel = document.getElementById("chatbotPanel");
-  const close = document.getElementById("chatbotClose");
-  const form = document.getElementById("chatbotForm");
-  const input = document.getElementById("chatbotInput");
-  const messages = document.getElementById("chatbotMessages");
-  const actions = document.querySelectorAll("[data-chat-prompt]");
+﻿(() => {
+  const guide = document.getElementById("chatbot");
+  if (!guide) return;
 
-  if (!chatbot || !toggle || !panel || !close || !form || !input || !messages)
-    return;
+  const toggle = guide.querySelector("#chatbotToggle");
+  const panel = guide.querySelector("#chatbotPanel");
+  const title = guide.querySelector("#guideTitle");
+  const form = guide.querySelector("#chatbotForm");
+  const input = guide.querySelector("#chatbotInput");
+  const answer = guide.querySelector("#guideAnswer");
+  const buttons = guide.querySelectorAll("[data-topic]");
 
-  function setOpen(isOpen) {
-    chatbot.classList.toggle("is-open", isOpen);
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Close chat" : "Open chat");
-    panel.setAttribute("aria-hidden", String(!isOpen));
-    if (isOpen) input.focus();
+  const topics = {
+    contact: {
+      match: /\b(contact|e-?mail|hire|reach|message)\b/i,
+      text: "You can send John a message through the contact form.",
+      link: "Open contact form",
+    },
+    github: {
+      match: /\b(github|repos?|repositories|repository)\b/i,
+      text: "John shares his coding activity on GitHub as jpatrickeugenio.",
+      link: "View GitHub activity",
+    },
+    projects: {
+      match: /\b(projects?|work|built|build|code|calculator|analy[sz]er)\b/i,
+      text: "John’s C++ projects include a grade analyzer, a bank account simulator, and a calculator. Each has code and sample output.",
+      link: "Explore projects",
+    },
+    skills: {
+      match: /\b(skills?|learn(?:ing)?|languages?|technolog(?:y|ies)|html|css|javascript|git)\b|c\+\+/i,
+      text: "John practices C++, HTML, CSS, JavaScript, and Git. C++ is his main programming focus.",
+      link: "Explore skills",
+    },
+    goals: {
+      match: /\b(goals?|roadmap|future|career|dreams?)\b/i,
+      text: "John wants to build full-stack applications and pursue a career in software development or data analysis.",
+      link: "View roadmap",
+    },
+    gallery: {
+      match: /\b(gallery|photos?|pictures?|workshop)\b/i,
+      text: "The gallery includes a Unity exercise and a group photo from a game development workshop.",
+      link: "See workshop photos",
+    },
+    about: {
+      match: /\b(john|patrick|about|profile|student|stud(?:y|ies)|school|university|yourself)\b/i,
+      text: "John Patrick Eugenio studies Information Systems at Zamboanga Peninsula Polytechnic State University.",
+      link: "Read about John",
+    },
+  };
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    (open ? title : toggle).focus();
   }
 
-  function addMessage(text, type) {
-    const message = document.createElement("p");
-    message.className = `chatbot-message ${type}`;
-    message.textContent = text;
-    messages.append(message);
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  const answers = [
-    {
-      keywords: ["hello", "hi", "hey", "greetings"],
-      response:
-        "Hi! I’m the portfolio bot. Ask me about John, his skills, projects, goals, or how to get in touch.",
-    },
-    {
-      keywords: ["who are you", "your name", "what are you"],
-      response:
-        "I’m the portfolio bot. I can guide you around John Patrick Eugenio’s portfolio.",
-    },
-    {
-      keywords: ["skill", "learn", "technology", "language"],
-      response:
-        "John is currently learning C++, HTML, CSS, JavaScript, and Git/GitHub. C++ is his current focus, while JavaScript and Git/GitHub are areas he is exploring.",
-      section: "skills",
-    },
-    {
-      keywords: ["project", "work", "build", "portfolio project"],
-      response:
-        "The Projects section contains small C++ practice projects focused on programming logic and building confidence.",
-      section: "projects",
-    },
-    {
-      keywords: ["goal", "roadmap", "future", "career", "dream"],
-      response:
-        "John’s roadmap is to master the fundamentals, build real projects, learn full-stack development, then graduate and begin his software development career.",
-      section: "goals",
-    },
-    {
-      keywords: ["contact", "email", "message", "hire", "reach"],
-      response:
-        "You can send a message through the contact form near the bottom of the page.",
-      section: "contact",
-    },
-    {
-      keywords: ["github", "code", "repository", "repo"],
-      response:
-        "John’s GitHub profile is github.com/jpatrickeugenio. You can open it from the GitHub Activity card.",
-      section: "github",
-    },
-    {
-      keywords: ["gallery", "photo", "picture"],
-      response:
-        "The Gallery section shows moments from John’s coding and school journey.",
-      section: "gallery",
-    },
-    {
-      keywords: [
-        "about",
-        "who is john",
-        "who is patrick",
-        "student",
-        "yourself",
-        "profile",
-      ],
-      response:
-        "John Patrick Eugenio is a first-year Bachelor of Science in Information Systems student at ZPPSU. He is learning programming and web development with the goal of becoming a software developer.",
-      section: "about",
-    },
-    {
-      keywords: ["terminal", "command"],
-      response:
-        "You can also explore the portfolio using the Developer Terminal. Try the help, about, skills, or projects commands.",
-      section: "terminal",
-    },
-    {
-      keywords: ["thank", "thanks"],
-      response: "You’re welcome! I’m here whenever you need help exploring.",
-    },
-  ];
-
-  function sendMessage(text) {
-    const trimmedText = text.trim();
-    if (!trimmedText) return;
-
-    addMessage(trimmedText, "user");
-    input.value = "";
-    const answer = getResponse(trimmedText);
-    window.setTimeout(() => {
-      addMessage(answer.response, "bot");
-      goToSection(answer.section);
-    }, 450);
-  }
-
-  function getResponse(message) {
-    const normalized = message.toLowerCase().replace(/[?!.,]/g, " ").trim();
-    if (!normalized) return null;
-
-    if (
-      normalized === "help" ||
-      normalized === "what can you do" ||
-      normalized === "options"
-    ) {
-      return {
-        response:
-          "Ask me things like “What skills do you have?”, “Tell me about the projects”, “What are your goals?”, or “How can I contact you?”",
-      };
+  function showAnswer(topic, fallback) {
+    const entry = topics[topic];
+    const paragraph = document.createElement("p");
+    paragraph.textContent = entry ? entry.text : fallback;
+    answer.replaceChildren(paragraph);
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+    });
+    if (entry) {
+      const link = document.createElement("a");
+      link.href = "#" + topic;
+      link.textContent = entry.link;
+      link.addEventListener("click", () => {
+        const section = document.getElementById(topic);
+        setOpen(false);
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      });
+      answer.append(link);
     }
-
-    const answer = answers.find(({ keywords }) =>
-      keywords.some((keyword) => normalized.includes(keyword)),
-    );
-
-    return (
-      answer || {
-        response:
-          "I’m not sure about that yet. Try asking about the about section, skills, projects, goals, GitHub, gallery, or contact.",
-      }
-    );
   }
 
-  function goToSection(section) {
-    if (!section) return;
-    const target = document.getElementById(section);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  toggle.addEventListener("click", () => {
-    setOpen(!chatbot.classList.contains("is-open"));
-  });
-  close.addEventListener("click", () => setOpen(false));
-  actions.forEach((action) => {
-    action.addEventListener("click", () => sendMessage(action.dataset.chatPrompt));
-  });
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  guide.querySelector("#chatbotClose").addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && chatbot.classList.contains("is-open")) {
-      setOpen(false);
-      toggle.focus();
-    }
+    if (event.key === "Escape" && !panel.hidden) setOpen(false);
   });
-
+  buttons.forEach((button) => {
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => showAnswer(button.dataset.topic));
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    sendMessage(input.value);
+    const question = input.value.trim();
+    if (!question) {
+      input.focus();
+      return;
+    }
+    const topic = Object.keys(topics).find((key) => topics[key].match.test(question));
+    const greeting = /^(hi|hello|hey|help)[!.?\s]*$/i.test(question);
+    showAnswer(topic, greeting
+      ? "Hi! Pick a topic above, or ask about John’s background, goals, GitHub, or gallery."
+      : "Try a portfolio question like “What has John built?” or choose a topic above.");
+    input.value = "";
   });
 })();

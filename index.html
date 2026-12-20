@@ -11,7 +11,7 @@
     <link
       rel="preload"
       as="image"
-      href="photo-optimized.jpg"
+      href="profile-portrait.jpg"
       fetchpriority="high"
     />
 
@@ -28,77 +28,37 @@
     <link rel="stylesheet" href="css/idvideo.css" />
     <link rel="stylesheet" href="css/Goals.css" />
     <link rel="stylesheet" href="css/mobile.css" />
-    <link rel="stylesheet" href="css/loader.css" />
 
     <script src="js/lanyard.js" defer></script>
-    <script src="js/loader.js" defer></script>
     <script src="js/java.js" defer></script>
     <script src="js/menu.js" defer></script>
-    <script src="js/resume.js" defer></script>
     <script src="js/skills.js" defer></script>
     <script src="js/projects.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/name.js" defer></script>
-    <script src="js/gallery.js" defer></script>
     <script src="js/idvideo.js" defer></script>
     <script src="js/github.js" defer></script>
     <script src="js/chatbot.js" defer></script>
     <script src="js/contact.js" defer></script>
     <script src="js/Goals.js" defer></script>
   </head>
-    <script>
-      // Safety net: if the main script crashed, still show the page
-      setTimeout(() => {
-        const loader = document.getElementById("loader");
-        if (loader) loader.classList.add("gone", "loader-hidden");
-        document
-          .querySelectorAll(".reveal")
-          .forEach((el) => el.classList.add("visible"));
-        document.body.classList.remove("site-loading");
-      }, 9000);
-    </script>
-  </body>
-</html>
-  <body class="site-loading">
-    <!-- Loading screen -->
-    <div
-      class="portfolio-intro"
-      id="loader"
-      role="status"
-      aria-label="Loading portfolio"
-    >
-      <div class="intro-ui">
-        <canvas class="intro-stars" id="introStars" aria-hidden="true"></canvas>
-        <span class="intro-corner intro-corner-1" aria-hidden="true"></span>
-        <span class="intro-corner intro-corner-2" aria-hidden="true"></span>
-        <span class="intro-corner intro-corner-3" aria-hidden="true"></span>
-        <span class="intro-corner intro-corner-4" aria-hidden="true"></span>
-        <div class="intro-center">
-          <div class="intro-line intro-eyebrow" id="introEyebrow"></div>
-          <div class="intro-line intro-title" id="introTitle"></div>
-          <div class="intro-track" aria-hidden="true">
-            <div class="intro-fill" id="introFill"></div>
-          </div>
-          <div class="intro-percent" id="introPercent">0%</div>
-        </div>
-      </div>
-    </div>
-
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app">
       <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <a href="#overview" class="brand">Portfolio<span>.</span></a>
         <p class="side-label">WORKSPACE</p>
 
-        <nav class="navigation">
-          <a href="#gallery" class="nav-link"><span>↗</span> Gallery</a>
-          <a href="#overview" class="nav-link active"
+        <nav class="navigation" aria-label="Portfolio sections">
+          <a href="#overview" class="nav-link active" aria-current="location"
             ><span>⌂</span> Overview</a
           >
           <a href="#about" class="nav-link"><span>◉</span> About Me</a>
           <a href="#skills" class="nav-link"><span>▤</span> Skills</a>
           <a href="#goals" class="nav-link"><span>↗</span> Goals</a>
           <a href="#projects" class="nav-link"><span>▣</span> Projects</a>
+          <a href="#gallery" class="nav-link"><span>↗</span> Gallery</a>
           <a href="#contact" class="nav-link"><span>✉</span> Contact</a>
         </nav>
 
@@ -112,7 +72,7 @@
       </aside>
       <div class="sidebar-backdrop" aria-hidden="true"></div>
 
-      <main class="main">
+      <main class="main" id="main-content" tabindex="-1">
         <!-- Top navigation -->
         <header class="topbar">
           <button
@@ -125,7 +85,7 @@
           >
             ☰
           </button>
-          <span class="breadcrumb">Portfolio <span>/</span> Dashboard</span>
+          <span class="breadcrumb">Portfolio <span>/</span> <b id="currentSection">Overview</b></span>
           <button
             class="theme-toggle"
             id="themeToggle"
@@ -139,24 +99,27 @@
 
         <!-- Overview -->
         <section class="section overview" id="overview">
-          <div class="welcome reveal">
-            <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+          <div class="welcome">
+            <p class="eyebrow">JOHN PATRICK EUGENIO</p>
             <h1>
               Hi, I'm
               <span class="typing-name" id="typingName"
                 ><span id="nameText">John Patrick</span></span
               >
-              <span class="cursor">|</span>
+              <span class="cursor" aria-hidden="true">|</span>
             </h1>
 
             <h2>
-              BSIS Student <span class="muted">·</span> Aspiring Software
+              Information Systems Student <span class="muted">·</span> Aspiring Software
               Developer
             </h2>
             <p class="intro">
-              I am learning new things, exploring new ideas, and improving my skills every day
-              as I turn my ideas into real projects and work toward becoming a better developer.
+              I build small C++ programs and practice web development at Zamboanga Peninsula Polytechnic State University. Explore my code, sample output, and what each project taught me.
             </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">Explore C++ projects <span aria-hidden="true">&darr;</span></a>
+              <a class="button secondary" href="#contact">Get in touch</a>
+            </div>
             <div class="ai-tools">
               <span class="ai-tools-label">AI TOOLS IN MY WORKFLOW</span>
               <div class="ai-tools-list">
@@ -270,19 +233,6 @@
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </a>
-            </div>
-            <div class="hero-actions">
-              <a class="button primary" href="#projects">Explore Projects ↗</a>
-              <a class="button secondary" href="#about">About Me</a>
-              <button
-                class="button secondary resume-button"
-                id="resumeButton"
-                type="button"
-                aria-disabled="true"
-                title="Resume coming soon"
-              >
-                <span aria-hidden="true">🔒</span> Resume
-              </button>
             </div>
           </div>
 
@@ -443,7 +393,7 @@
                   <div class="zid-media">
                     <img
                       class="zid-photo"
-                      src="photo-optimized.jpg"
+                      src="profile-portrait.jpg"
                       alt="John Patrick Eugenio"
                       draggable="false"
                       loading="eager"
@@ -461,7 +411,7 @@
                       src="Gallery/id.vidieo.mp4.mp4"
                       muted
                       playsinline
-                      preload="auto"
+                      preload="none"
                       draggable="false"
                     ></video>
                   </div>
@@ -486,7 +436,7 @@
         </section>
 
         <!-- About -->
-        <section class="section content-section reveal" id="about">
+        <section class="section content-section" id="about">
           <div class="section-heading">
             <div>
               <h2>About Me<span class="period">.</span></h2>
@@ -549,7 +499,7 @@
         </section>
 
         <!-- GitHub Contributions Card -->
-        <section class="ghx-wrap reveal" aria-label="GitHub activity">
+        <section id="github" class="ghx-wrap" aria-label="GitHub activity">
           <div class="ghx-card" id="github">
             <header class="ghx-head">
               <div class="ghx-user">
@@ -599,7 +549,7 @@
         </section>
 
         <!-- Skills -->
-        <section class="section content-section reveal" id="skills">
+        <section class="section content-section" id="skills">
           <div class="section-heading">
             <div>
               <p class="eyebrow">WHAT I'M LEARNING</p>
@@ -714,7 +664,7 @@
         </section>
 
         <!-- Goals & Roadmap -->
-        <section class="section content-section reveal" id="goals">
+        <section class="section content-section" id="goals">
           <div class="section-heading">
             <div>
               <p class="eyebrow">MY DIRECTION</p>
@@ -759,7 +709,7 @@
         </section>
 
         <!-- Projects -->
-        <section class="section content-section reveal" id="projects">
+        <section class="section content-section" id="projects">
           <div class="section-heading">
             <div>
               <p class="eyebrow">MY PRACTICE WORK</p>
@@ -768,8 +718,7 @@
             <span class="section-number">04 / PROJECTS</span>
           </div>
           <p class="section-description">
-            Small projects that help me practice programming logic and build
-            confidence.
+            Choose a project to see its C++ code, sample output, and the concepts I practiced.
           </p>
 
           <div class="pe-split">
@@ -779,7 +728,7 @@
               role="tablist"
               aria-label="C++ projects"
             ></div>
-            <div id="peDetail" aria-live="polite"></div>
+            <div id="peDetail" role="tabpanel" tabindex="0"></div>
           </div>
         </section>
 
@@ -790,113 +739,24 @@
               <p class="eyebrow">MOMENTS</p>
               <h2>My Gallery<span class="period">.</span></h2>
             </div>
-            <div class="gal-nav">
-              <button
-                class="gal-btn"
-                id="galPrev"
-                type="button"
-                aria-label="Scroll gallery left"
-              >
-                ←
-              </button>
-              <button
-                class="gal-btn"
-                id="galNext"
-                type="button"
-                aria-label="Scroll gallery right"
-              >
-                →
-              </button>
-            </div>
           </div>
-
-          <div
-            class="gal-strip"
-            id="galStrip"
-            tabindex="0"
-            role="region"
-            aria-label="Photo gallery. Scroll sideways to see more."
-          >
-            <figure class="gal-item" data-n="01" style="--h: 330">
-              <img
-                src="gallery/photo1.jpg"
-                alt="My coding setup"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
+          <div class="portfolio-media">
+            <figure>
+              <img src="Gallery/unity-workshop.jpg" alt="A laptop displaying a forest level in Unity during a classroom demonstration" loading="lazy" />
+              <figcaption>Building a 2D game in Unity</figcaption>
             </figure>
-            <figure class="gal-item" data-n="02" style="--h: 210">
-              <img
-                src="gallery/photo2.jpg"
-                alt="School life"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="03" style="--h: 160">
-              <img
-                src="gallery/photo3.jpg"
-                alt="First C++ program"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="04" style="--h: 30">
-              <img
-                src="gallery/photo4.jpg"
-                alt="With my classmates"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="05" style="--h: 270">
-              <img
-                src="gallery/photo5.jpg"
-                alt="Building this portfolio"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="06" style="--h: 90">
-              <img
-                src="gallery/photo6.jpg"
-                alt="Late night coding"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="07" style="--h: 190">
-              <img
-                src="gallery/photo7.jpg"
-                alt="Campus"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
-            </figure>
-            <figure class="gal-item" data-n="08" style="--h: 0">
-              <img
-                src="gallery/photo8.jpg"
-                alt="Project demo day"
-                draggable="false"
-                loading="lazy"
-                onerror="this.remove()"
-              />
+            <figure>
+              <img src="Gallery/game-development-group.jpg" alt="Workshop participants gathered around an Introduction to Game Development presentation" loading="lazy" />
+              <figcaption>Game development workshop group photo</figcaption>
             </figure>
           </div>
         </section>
 
         <!-- Contact -->
-        <section class="section content-section reveal" id="contact">
+        <section class="section content-section" id="contact">
           <div class="contact-panel panel">
             <h2>
-              Every expert was once a beginner<span class="period">.</span>
+              Get in touch<span class="period">.</span>
             </h2>
             <p>
               I'm learning, building, and working toward becoming a software
@@ -982,69 +842,31 @@
     </div>
 
     <div class="chatbot" id="chatbot">
-      <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
-        <div class="chatbot-header">
-          <div class="chatbot-profile">
-            <span class="chatbot-avatar">
-              <span class="bot-mark" aria-hidden="true"><i></i><i></i></span>
-              <i class="chatbot-online" aria-hidden="true"></i>
-            </span>
-            <div>
-              <strong>Portfolio Guide</strong>
-              <span>About John and his work</span>
-            </div>
-          </div>
-          <button
-            class="chatbot-close"
-            id="chatbotClose"
-            type="button"
-            aria-label="Close chat"
-          >
-            ×
-          </button>
+      <button class="chatbot-toggle" id="chatbotToggle" type="button"
+        aria-expanded="false" aria-controls="chatbotPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 4v-4.5A4 4 0 0 1 3 14V8a4 4 0 0 1 4-4Z" />
+        </svg>
+        Ask about John
+      </button>
+      <section class="chatbot-panel" id="chatbotPanel" aria-labelledby="guideTitle" hidden>
+        <header class="chatbot-header">
+          <h2 id="guideTitle" tabindex="-1">Portfolio guide</h2>
+          <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close guide">&times;</button>
+        </header>
+        <p>Choose a topic or ask a question about John.</p>
+        <div class="chatbot-actions" role="group" aria-label="Quick questions">
+          <button type="button" data-topic="projects">Projects</button>
+          <button type="button" data-topic="skills">Skills</button>
+          <button type="button" data-topic="contact">Contact</button>
         </div>
-        <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
-          <p class="chatbot-message bot">
-            Hi! I’m the portfolio guide. John Patrick Eugenio is an Information
-            Systems student learning programming and web development. This
-            portfolio highlights his skills, projects, and goals. Ask me about
-            any section.
-          </p>
-        </div>
-        <div class="chatbot-actions" aria-label="Quick questions">
-          <button type="button" data-chat-prompt="Tell me about the projects">
-            Projects
-          </button>
-          <button type="button" data-chat-prompt="What skills are you learning?">
-            Skills
-          </button>
-          <button type="button" data-chat-prompt="How can I contact you?">
-            Contact
-          </button>
-        </div>
+        <div id="guideAnswer" role="status" aria-live="polite" aria-atomic="true"></div>
         <form class="chatbot-form" id="chatbotForm">
-          <input
-            id="chatbotInput"
-            type="text"
-            placeholder="Type a message..."
-            aria-label="Message"
-            autocomplete="off"
-          />
-          <button type="submit" aria-label="Send message">↗</button>
+          <input id="chatbotInput" type="text" placeholder="Ask a question" aria-label="Question about John" autocomplete="off" required />
+          <button type="submit">Ask</button>
         </form>
       </section>
-      <button
-        class="chatbot-toggle"
-        id="chatbotToggle"
-        type="button"
-        aria-label="Open chat"
-        aria-expanded="false"
-        aria-controls="chatbotPanel"
-      >
-        <span class="bot-mark bot-mark-large" aria-hidden="true">
-          <i></i><i></i>
-        </span>
-      </button>
     </div>
 
   </body>

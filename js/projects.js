@@ -306,6 +306,7 @@
 
   function show(index) {
     const p = projects[index];
+    detail.setAttribute("aria-labelledby", "project-tab-" + index);
     const runDelay = p.code.length * 0.12 + 0.3;
 
     const code = p.code
@@ -364,6 +365,7 @@
     list.querySelectorAll(".pe-item").forEach((button, i) => {
       const active = i === index;
       button.classList.toggle("on", active);
+      button.tabIndex = active ? 0 : -1;
       button.setAttribute("aria-selected", String(active));
     });
   }
@@ -372,6 +374,8 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "pe-item";
+    button.id = "project-tab-" + i;
+    button.setAttribute("aria-controls", detail.id);
     button.style.setProperty("--project-index", i);
     button.setAttribute("role", "tab");
     button.setAttribute("aria-label", p.name);
@@ -379,6 +383,35 @@
       '<span class="pe-sym">' + p.sym + "</span><b>" + esc(p.name) + "</b>";
     button.addEventListener("click", () => show(i));
     list.appendChild(button);
+  });
+
+  const compact = matchMedia("(max-width: 760px)");
+  function updateOrientation() {
+    list.setAttribute("aria-orientation", compact.matches ? "horizontal" : "vertical");
+  }
+  updateOrientation();
+  compact.addEventListener("change", updateOrientation);
+
+  list.addEventListener("keydown", (event) => {
+    const tabs = Array.from(list.children);
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+
+    let next;
+    switch (event.key) {
+      case "Home": next = 0; break;
+      case "End": next = tabs.length - 1; break;
+      case compact.matches ? "ArrowRight" : "ArrowDown":
+        next = (index + 1) % tabs.length;
+        break;
+      case compact.matches ? "ArrowLeft" : "ArrowUp":
+        next = (index + tabs.length - 1) % tabs.length;
+        break;
+      default: return;
+    }
+    event.preventDefault();
+    show(next);
+    tabs[next].focus();
   });
 
   show(0);

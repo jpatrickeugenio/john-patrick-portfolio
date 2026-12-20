@@ -60,9 +60,6 @@ button,
     bottom: 16px;
   }
 
-  .chatbot-panel {
-    bottom: 88px;
-  }
 
   /* base text a little smaller (rem-based parts shrink too) */
   html {
@@ -137,7 +134,6 @@ button,
     padding-top: 28px;
     padding-bottom: 16px;
   }
-  /* Keep the welcome text below the raised ID card. */
   .welcome {
     position: relative;
     z-index: 1;
@@ -167,9 +163,9 @@ button,
   .hero-actions .button {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 34px;
-    padding: 6px 5px;
-    font-size: 10px;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 13px;
     line-height: 1.2;
     white-space: nowrap;
   }
@@ -260,7 +256,7 @@ button,
     padding-right: 8px;
   }
   .mq-card {
-    width: clamp(148px, 44vw, 164px);
+    width: min(76vw, 250px);
     gap: 7px;
     padding: 9px;
   }
@@ -380,18 +376,13 @@ button,
     padding: 7px 10px;
   }
   .pe-learn {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
   .pe-learn div {
-    padding: 5px 10px;
-    font-size: 0;
-  } /* hides "Practiced here" */
+    padding: 10px 12px;
+  }
   .pe-learn b {
-    display: inline;
-    margin: 0;
-    font-size: 11px;
+    font-size: 1rem;
   }
   .tags span {
     font-size: 10px;
@@ -582,6 +573,7 @@ button,
 
   .zid-slot {
     min-height: 420px;
+    order: 1;
   }
 
   .welcome h1 {
@@ -597,12 +589,12 @@ button,
 
   .intro {
     max-width: 44ch;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
   .about-copy p {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .detail-row {
@@ -626,10 +618,6 @@ button,
     width: 44px;
   }
 
-  .chatbot-panel {
-    min-height: min(440px, calc(100dvh - 120px));
-    max-height: calc(100dvh - 120px);
-  }
 }
 
 @media (max-width: 400px) {

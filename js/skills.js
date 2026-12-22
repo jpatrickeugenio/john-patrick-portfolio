@@ -2,7 +2,7 @@
   const marquee = document.querySelector(".mq-marquee");
   if (!marquee) return;
 
-  // Copy the cards once so the line loops without a gap
+  // The CSS loop moves by exactly one of the two matching sets.
   marquee.querySelectorAll(".mq-track").forEach((track) => {
     const sets = track.querySelectorAll(".mq-set");
     if (sets.length !== 1) return;
@@ -14,7 +14,7 @@
 
   if (!matchMedia("(hover: hover)").matches) return;
 
-  // Big hover, even if an invisible element is on top of the card
+  // Check the visible card even when another decorative layer overlaps it.
   let current = null;
 
   function setHover(card) {
@@ -36,7 +36,7 @@
 
     const card = document
       .elementsFromPoint(e.clientX, e.clientY)
-      .find((el) => el.classList && el.classList.contains("mq-card"));
+      .find((el) => el.classList?.contains("mq-card") && marquee.contains(el));
 
     setHover(card || null);
   });

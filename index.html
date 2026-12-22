@@ -30,7 +30,6 @@
     <link rel="stylesheet" href="css/mobile.css" />
 
     <script src="js/lanyard.js" defer></script>
-    <script src="js/java.js" defer></script>
     <script src="js/menu.js" defer></script>
     <script src="js/skills.js" defer></script>
     <script src="js/projects.js" defer></script>
@@ -763,7 +762,7 @@
               developer. Send me a message below!
             </p>
 
-            <form id="contactForm" class="contact-form">
+            <form id="contactForm" class="contact-form" method="post" action="/api/contact">
               <label for="contactName">Your Name</label>
               <input
                 type="text"
@@ -801,6 +800,7 @@
               <p id="formStatus" role="status" aria-live="polite"></p>
             </form>
 
+            <a class="contact-github" href="mailto:jpatrickeugenio@gmail.com">Send an email</a>
             <a
               class="contact-github"
               href="https://github.com/jpatrickeugenio"

@@ -1,18 +1,23 @@
 
-const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
-require("dotenv").config();
+require("dotenv").config({ path: [path.join(__dirname, ".env"), ".env"] });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const publicRoot = path.join(__dirname, "..");
 
-app.use(express.json());
-
-// Serve your portfolio files from the parent folder.
-app.use(express.static(path.join(__dirname, "..")));
+for (const directory of ["css", "js", "Gallery"]) {
+  app.use(`/${directory}`, express.static(path.join(publicRoot, directory)));
+}
+app.get(["/", "/index.html"], (_req, res) => {
+  res.sendFile("index.html", { root: publicRoot });
+});
+for (const image of ["photo.jpg", "photo-optimized.jpg", "profile-portrait.jpg", "zppsu-logo.png"]) {
+  app.get(`/${image}`, (_req, res) => res.sendFile(image, { root: publicRoot }));
+}
 
 const Contact = mongoose.model(
   "Contact",
@@ -24,38 +29,61 @@ const Contact = mongoose.model(
   })
 );
 
-app.post("/api/contact", async (req, res) => {
-  try {
-    const { name, email, message } = req.body;
+const contactLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: { message: "Too many messages. Please try again later." }
+});
+
+app.post(
+  "/api/contact",
+  contactLimit,
+  express.json({ limit: "32kb" }),
+  express.urlencoded({ extended: false, limit: "32kb" }),
+  async (req, res) => {
+    const { name, email, message } = req.body ?? {};
+    const cleanName = typeof name === "string" ? name.trim() : "";
+    const cleanEmail = typeof email === "string" ? email.trim() : "";
+    const cleanMessage = typeof message === "string" ? message.trim() : "";
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      return res.status(400).json({ message: "Please complete all fields." });
+    }
 
     if (
-      typeof name !== "string" ||
-      typeof email !== "string" ||
-      typeof message !== "string" ||
-      !name.trim() ||
-      !email.trim() ||
-      !message.trim()
+      cleanName.length > 100 ||
+      cleanEmail.length > 254 ||
+      cleanMessage.length > 5000 ||
+      !/^[^\s@]+@[^\s@]+$/.test(cleanEmail)
     ) {
       return res.status(400).json({
-        message: "Please complete all fields."
+        message: "Check your email and keep your message within the form limits."
       });
     }
 
-    await Contact.create({
-      name: name.trim(),
-      email: email.trim(),
-      message: message.trim()
-    });
+    try {
+      await Contact.create({
+        name: cleanName,
+        email: cleanEmail,
+        message: cleanMessage
+      });
 
-    res.status(201).json({
-      message: "Your message was saved successfully!"
-    });
-  } catch (error) {
-    console.error("Contact form error:", error);
-    res.status(500).json({
-      message: "Could not save your message. Please try again."
-    });
+      res.status(201).json({ message: "Your message was saved successfully!" });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      res.status(500).json({ message: "Could not save your message. Please try again." });
+    }
   }
+);
+
+app.use("/api/contact", (error, _req, res, next) => {
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({ message: "The form could not be read." });
+  }
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({ message: "The submitted message is too large." });
+  }
+  next(error);
 });
 
 async function startServer() {
@@ -72,7 +100,10 @@ async function startServer() {
     });
   } catch (error) {
     console.error("Server startup failed:", error.message);
+    process.exitCode = 1;
   }
 }
 
-startServer();
+if (require.main === module) startServer();
+
+module.exports = app;
